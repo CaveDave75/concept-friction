@@ -1,73 +1,45 @@
-# React + TypeScript + Vite
+# Concept Friction
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Interactive 3D tool that reveals **harmonies, frictions and surprising connections** between any two concepts.
 
-Currently, two official plugins are available:
+Enter two seemingly unrelated ideas and explore the hidden bridges between them in a 3D force graph.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Status: Work in Progress
 
-## React Compiler
+This is an early prototype. Currently the data is **hardcoded** (demo: "Künstliche Intelligenz" x "Dachdecker"). No live API calls are made yet.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**What works:**
+- 3D force graph with color-coded nodes and edges
+- Click on nodes/edges for detailed explanations with sources
+- Text view with all connections listed
+- Export as Markdown or JSON
 
-## Expanding the ESLint configuration
+**What's next:**
+- [ ] AI API integration (Claude/Gemini) for live concept analysis with any two terms
+- [ ] Web search integration for verified, up-to-date sources
+- [ ] Editable input fields
+- [ ] More visual polish and interactions
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Run Locally
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Tech Stack
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- React + TypeScript
+- 3D Force Graph (Three.js)
+- Tailwind CSS
+- Vite
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Color Coding
+
+| Color | Meaning |
+|-------|---------|
+| Blue | Concept A |
+| Orange | Concept B |
+| Green | Harmony / Synergy |
+| Red | Friction / Conflict |
+| Yellow | Surprising connection |
